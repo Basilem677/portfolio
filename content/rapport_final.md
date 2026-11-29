@@ -72,9 +72,7 @@ Les buffers permettent de prendre en compte l'espace autour des routes et des b�
 
 ### 3.1 Séparation spatiale et comparaison des modèles
 
-L’analyse porte sur 6 425 pixels forestiers, répartis en blocs spatiaux de 2 km de côté. Afin d'évaluer la capacité des modèles à prédire l'ET/ETp dans des zones non utilisées lors de leur entraînement, les blocs ont été répartis aléatoirement en deux ensembles : 80 % pour l'entraînement et 20 % pour le test. Cette séparation garantit qu'un même bloc spatial n'est pas présent dans les deux ensembles.
-
-Les performances de deux modèles de régression linéaire ont été comparées à celles d'un modèle de référence (benchmark) prédisant systématiquement la moyenne de l'ET/ETp du jeu d'entraînement. Le premier modèle utilise l'altitude et la pente comme variables explicatives. Le second intègre également la densité urbaine et la distance aux zones urbanisées.
+L'analyse porte sur 6 425 pixels répartis en 207 blocs de 2 km. Ceux-ci sont répartis entre entraînement (80 %) et test (20 %), sans qu'un même bloc soit présent dans les deux ensembles. Les deux modèles surpassent le benchmark. Le modèle basé sur le relief atteint un R² de 0,655. L'ajout des variables urbaines améliore très peu les performances (R² = 0,656), ce qui ne confirme pas clairement leur intérêt prédictif supplémentaire.
 
 | Modèle | R² | RMSE | MAE |
 |---|---:|---:|---:|
@@ -82,7 +80,6 @@ Les performances de deux modèles de régression linéaire ont été comparées 
 | Modèle 1 (relief) | 0,655 | 15,370 | 12,123 |
 | Modèle 2 (relief et urbanisation) | 0,656 | 15,342 | 12,117 |
 
-Les résultats montrent que les deux modèles obtiennent des performances nettement supérieures au modèle de référence. Le modèle 1 explique environ 65,5 % de la variance de l'ET/ETp dans le jeu de test. L'ajout des variables liées à l'urbanisation améliore très légèrement les performances, avec un R² passant de 0,655 à 0,656 et une faible diminution des erreurs. Cette amélioration reste toutefois marginale et ne permet pas de conclure que les variables urbaines apportent une contribution prédictive importante.
 
 ### 3.2 Cartographie des prédictions et analyse des résidus
 
@@ -92,7 +89,6 @@ Le modèle 2 a été retenu pour cartographier les valeurs d'ET/ETp prédites su
 
 *Figure 2 – Distribution spatiale des valeurs d'ET/ETp prédites par le modèle 2.*
 
-La carte permet d'observer la distribution spatiale des valeurs prédites à l'échelle du Valais central. 
 
 ![Carte des résidus du modèle](carte_residus.webp)
 
@@ -102,9 +98,9 @@ La distribution spatiale des résidus révèle des regroupements locaux, suggér
 
 ### 3.3 Incertitudes et limites
 
-L'erreur quadratique moyenne (RMSE) du modèle 2 atteint 15,342 points d'ET/ETp, tandis que l'erreur absolue moyenne (MAE) est de 12,117 points.
+Le modèle 2 présente un RMSE de 15,342 et un MAE de 12,117 points d'ET/ETp. 
 
-Afin d'estimer l'incertitude associée aux prédictions individuelles par le modèle 2, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, ce qui correspond à une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle.Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, correspondant aux situations de stress hydrique les plus marquées. Le modèle semble donc moins précis dans les zones où la limitation hydrique est la plus importante.
+Afin d'estimer l'incertitude associée aux prédictions individuelles par le modèle 2, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, ce qui correspond à une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle. Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, correspondant aux situations de stress hydrique les plus marquées. Le modèle semble donc moins précis dans les zones où la limitation hydrique est la plus importante.
 
 ![graphe_intervalles](graphe_intervalles.png)
 
@@ -115,9 +111,7 @@ Afin d'estimer l'incertitude associée aux prédictions individuelles par le mod
 Le relief permet de prédire en grande partie le stress hydrique des forêts du Valais central en 2018, sans recourir à des variables climatiques directes. Le modèle de régression linéaire atteint un R² de 0.66 sur des blocs spatiaux qu'il n'a jamais vus, contre −0.02 pour le benchmark. L'altitude est la variable qui pèse le plus : plus les pixels forestiers sont élevés, plus leur rapport ET/ETp est grand, donc moins le stress est marqué. Ceci pourrait s'expliquer par le fait que l'altitude reflète en partie le gradient climatique (température, précipitations), ce qui permet au modèle de capter indirectement une part du signal climatique. En revanche, la pente présente une contribution prédictive très faible dans le modèle.
 L'hypothèse 1 est donc partiellement confirmée, seule l'altitude étant réellement importante.
 
-L'hypothèse 2 n'est pas clairement confirmée:
-L'urbanisation n'apporte presque rien, le R² passant de 0.655 à 0.656 lorsqu'on l'ajoute.
-Il serait toutefois excessif d'en conclure que l'urbanisation n'a aucun effet, car les zones bâties se trouvent surtout en fond de vallée, à basse altitude, et leur influence est difficile à distinguer de celle de l'altitude.
+L'hypothèse 2 n'est pas clairement confirmée : les variables urbaines apportent une amélioration négligeable des performances. Leur influence reste toutefois difficile à isoler de celle de l'altitude, les zones urbanisées étant principalement situées dans les fonds de vallée.
 
 Les résultats sont cohérents avec l'hypothèse 3 : environ un tiers de la variance reste inexpliqué (R²=0.66) et les résidus sont regroupés dans l'espace, ce qui indique que des facteurs locaux, comme le climat ou le type de sol, ne sont pas pris en compte par le modèle.
 
