@@ -74,7 +74,7 @@ L'analyse porte sur 6 425 pixels répartis en 207 blocs de 2 km. Ceux-ci sont r�
 
 ### 3.2 Cartographie des prédictions et analyse des résidus
 
-Le modèle 2 a été retenu pour cartographier les valeurs d'ET/ETp prédites sur l'ensemble de la zone d'étude, puisqu'il intègre toutes les variables explicatives considérées dans cette étude.
+Le modèle 2 est retenu pour la suite car il permet d'évaluer la contribution de l'urbanisation, qui fait l'objet de la question de recherche.
 
 ![Carte des prédictions du rapport ET/ETp](carte_predictions.webp)
 
@@ -91,7 +91,9 @@ La distribution spatiale des résidus révèle des regroupements locaux, suggér
 
 Le modèle 2 présente un RMSE de 15,342 et un MAE de 12,117 points d'ET/ETp. 
 
-Afin d'estimer l'incertitude associée aux prédictions individuelles par le modèle 2, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, soit une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle. Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, conduisant à sous-estimer les situations de limitation hydrique les plus marquées.
+La carte étant composée de prédictions individuelles, on calcule un intervalle de prédiction par prédiction conforme, visant une couverture de 90%. La marge obtenue est d'environ 27,39 points d'ET/ETp, soit une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Cette marge est calibrée sur le jeu de test, faute de jeu de calibration distinct, et elle est identique pour tous les pixels. Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle. Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, conduisant à sous-estimer les situations de limitation hydrique les plus marquées.
+
+
 
 ![graphe_intervalles](graphe_intervalles.png)
 
