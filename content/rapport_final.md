@@ -16,15 +16,11 @@ Trois hypothèses sont testées :
 2. l'ajout de l'urbanisation (densité urbaine, distance aux zones urbanisées) améliore les performances du modèle 
 3. une part de la variabilité reste inexpliquée, ce qui indique l'influence de facteurs locaux absents du modèle.
 
-La démarche suit un plan d'étude en quatre temps : construction d'un tableau d'analyse à partir des données sources, ajustement des deux modèles comparés à un benchmark, analyse des résidus, puis cartographie des prédictions. Les cartes et graphiques présentés comprennent la carte des prédictions du rapport ET/ETp par le modèle, la carte des résidus calculés sur le jeu de test ainsi qu'un graphique comparant les valeurs observées et prédites, accompagné des intervalles de prédiction.
+La démarche comprend la construction d'un tableau d'analyse, l'ajustement et la comparaison de deux modèles de régression, l'analyse des résidus et la cartographie des prédictions.
 
 ## 2. Méthodologie
 ### 2.1 Géodonnées
 Les données utilisées proviennent principalement de l'Office fédéral de l'environnement (OFEV/FOEN) et de l'Office fédéral de topographie (swisstopo). Elles comprennent six jeux de données couvrant le Valais central, dans le système de coordonnées CH1903+ / LV95 (EPSG:2056). Les altitudes, lorsqu'elles existent, sont référencées au système altimétrique LN02 (EPSG:5728).
-
-Le rapport ET/ETp de 2018, fourni par le FOEN sous forme de raster de résolution 250 × 250 m, constitue la variable à expliquer. Le modèle numérique de terrain swissALTIRegio, fourni par swisstopo avec une résolution de 10 × 10 m, sert au calcul de l'altitude et de la pente moyennes pour chaque cellule d'analyse.
-
-Les données vectorielles swissTLM3D de 2021 présentent des précisions géométriques dépendant du type d'objet. Elles comprennent le réseau routier, les empreintes des bâtiments et la couverture du sol. Les routes et les bâtiments sont utilisés pour construire les variables décrivant l'urbanisation, tandis que la couverture du sol permet d'identifier les surfaces forestières. Enfin, les limites administratives issues de swissBOUNDARIES3D servent à délimiter la zone d'étude.
 
 | Données utilisées | Nom de la couche originale | Fournisseur | Type | Lien de téléchargement | Date de téléchargement | Système de coordonnées | Résolution / échelle | Rôle dans l'analyse |
 |---|---|---|---|---|---|---|---|---|
