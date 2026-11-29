@@ -35,6 +35,39 @@ Les données vectorielles swissTLM3D de 2021 présentent des précisions géomé
 |Couverture du sol 2021| swissTLM3D_2021 (TLM_BODENBEDECKUNG)|swisstopo|vecteur (polygones)|[swisstopo](https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlm3d)| 27.10.2026| LV95 LN02| 1-3m|variable d’entrée et délimitation des surfaces forestières|
 |Limites des districts |swissBOUNDARIES3D (TLM_BEZIRKSGEBIET)|swisstopo| vecteur (polygones)|[swisstopo]( https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissboundaries3d)| 27.10.2026|LV95 LN02| ± 0,5 m|Délimitation de la zone d’étude|
 
+### 2.1 Chaîne de pré-traitement
+
+De nombreuses opérations sont nécessaires pour dériver le tableau d'analyse depuis les données sources. Celles-ci sont résumées ci-dessous avec la convention suivante: ovales bleus pour les données sources, rectangles jaunes pour les opérations de géotraitement, ovales verts pour les données transformées. Cette chaîne de géotraitements a entièrement été réalisée dans QGIS à l'aide du modeleur graphique. Le fichier correspondant `Stress_hydrique.model3` est fourni dans l'archive.
+
+1. **Polygonisation du Raster ET/ETp** <br>
+Le raster ET/ETp est polygonisé afin de transformer les cellules de la grille raster en entités vectorielles. Cette opération permet d'obtenir une représentation vectorielle de la grille de 250 × 250 m et d'utiliser les cellules comme unités spatiales pour les opérations de géotraitement ultérieures. La valeur ET/ETp est conservée comme attribut des entités.<br>
+Cette étape est effectuée avec l'outil natif de QGIS "Pixels de raster en polygones", qui ne crée pas automatiquement d'indice unique pour chaque pixel. Ceci est résolu par l'étape supplémentaire "Ajouter un champ auto-incrémenté", qui ajoute le champ `id_pixel`.
+
+2. **Sélection des surfaces forestières**<br>
+L'opération "Extraire par expression" sur la couche `source_Couverture_du_sol`  permet de sélectionner les catégories correspondant aux surfaces forestières à partir de l'attribut `OBJEKTART`. Les codes 6, 12, 13 et 14 correspondent respectivement à la forêt buissonnante, la forêt, la forêt clairsemée et la surface boisée selon le Catalogue des objets swissTLM3D publié par swisstopo.
+
+
+3. **Délimitation de la zone d'étude et découpage** <br>
+Pour définir la zone d'étude au Valais Central, l'outil "Extraire par expression" a été utilisé sur la couche `source_limite_districts` , avec cette commande: `"NAME" IN ('Hérens', 'Sierre', 'Sion', 'Conthey')`.
+Ensuite, les couches des bâtiments, des routes, des surfaces forestières, le MNT et la grille de 250x250 sont découpées à la zone d'étude à l'aide de l'outil "Couper".
+
+4. **Calcul de la pente et statistiques zonales de l'altitude et de la pente**<br>
+L'outil GDAL "Pente" permet de calculer la pente (`temp_raster_pente`) à partir du MNT initial, avec la même résolution (10x10m).<br><br>
+La grille ET/ETp de 250x250m et les rasters de pente et d'altitude (MNT) n'ont donc pas la même résolution. L'outil "Statistiques de zone" permet d'agréger les informations de ces deux rasters à l'échelle de la grille de 250x250m en calculant leur moyenne pour chacun des pixel de cette grille.
+
+5. **Sélection des pixels avec plus de 25 % de couverture forestière**<br>
+Après avoir effectué l’intersection entre la grille de 250 × 250 m et les surfaces forestières, la calculatrice de champ permet de calculer la surface forestière présente dans chaque pixel. L’outil « Extraire par expression » est ensuite utilisé pour sélectionner uniquement les pixels dont la surface forestière est supérieure ou égale à 15 625 m² ("sum" >= 15625), ce qui correspond à au moins 25 % de la surface totale d’un pixel (62 500 m²). Ce seuil permet de retenir les pixels présentant une couverture forestière suffisamment importante pour être intégrés à l’analyse, sans exiger qu’ils soient entièrement recouverts de forêt.
+
+6. **Buffers et création de la Zone urbaine**<br>
+Afin de délimiter les zones urbanisées, des Buffer sont appliqués aux couches des routes et des bâtiments. Pour les routes, on suppose leur largeur à environ 12m, on applique donc un buffer de 6m. Pour les bâtiments, on applique deux buffers successifs, +75m puis -75m afin de regrouper les bâtiments proches en une zone continue.
+Les couches sont ensuite fusionées avec l'outil "Union" puis "Dissoudre" pour obtenir une seule géometrie représentant la Zone urbaine.
+
+7. **Calcul de la densité urbaine et de la distance aux zones urbanisées** <br>
+La densité urbaine est calculée pour chaque pixel de la grille de 250x250 m à partir de la surface urbaine obtenue après intersection entre la zone urbaine et la grille. La calculatrice de champ permet de calculer le pourcentage de surface urbanisée dans chaque pixel à l'aide de l'expression `coalesce("surf_urb", 0) / 62500 * 100`, ou 62 500 correspond à la surface totale d'un pixel de 250x250m.<br>
+La distance aux zones urbanisées est calculée à l'aide de l'outil "Joindre les attributs par le plus proche". Les centroïdes des pixels forestiers sont utilisé comme point de référence pour le calcul de cette distance.
+
+Les buffers permettent de prendre en compte l'espace autour des routes et des bâtiments. Ils peuvent donc inclure des surfaces forestières ou naturelles dans la zone urbaine. La densité calculée représente ainsi la proportion du pixel incluse dans cette zone, et pas uniquement la surface réellement construite. Cela explique pourquoi certains pixels peuvent présenter à la fois une couverture forestière importante et une densité urbaine élevée.
+
 
 ## Cartes des résultats
 
