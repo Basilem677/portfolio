@@ -38,6 +38,7 @@ Les données vectorielles swissTLM3D de 2021 présentent des précisions géomé
 ### 2.1 Chaîne de pré-traitement
 
 De nombreuses opérations sont nécessaires pour dériver le tableau d'analyse depuis les données sources. Celles-ci sont résumées ci-dessous avec la convention suivante: ovales bleus pour les données sources, rectangles jaunes pour les opérations de géotraitement, ovales verts pour les données transformées. Cette chaîne de géotraitements a entièrement été réalisée dans QGIS à l'aide du modeleur graphique. Le fichier correspondant `Stress_hydrique.model3` est fourni dans l'archive.
+
 ![Schéma de la chaîne de prétraitement](Chaine_traitements_Basile_Meichtry.webp)
 
 *Figure 1 – Schéma de la chaîne de prétraitement des géodonnées.*
