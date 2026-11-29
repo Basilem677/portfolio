@@ -48,15 +48,15 @@ Le raster ET/ETp est polygonisé afin de transformer les cellules de la grille r
 Cette étape est effectuée avec l'outil natif de QGIS "Pixels de raster en polygones", qui ne crée pas automatiquement d'indice unique pour chaque pixel. Ceci est résolu par l'étape supplémentaire "Ajouter un champ auto-incrémenté", qui ajoute le champ `id_pixel`.
 
 2. **Sélection des surfaces forestières**<br>
-L'opération "Extraire par expression" sur la couche `source_Couverture_du_sol`  permet de sélectionner les catégories correspondant aux surfaces forestières à partir de l'attribut `OBJEKTART`. Les codes 6, 12, 13 et 14 correspondent respectivement à la forêt buissonnante, la forêt, la forêt clairsemée et la surface boisée selon le Catalogue des objets swissTLM3D publié par swisstopo.
+L'opération "Extraire par expression" sur la couche `Couverture du sol 2021`  permet de sélectionner les catégories correspondant aux surfaces forestières à partir de l'attribut `OBJEKTART`. Les codes 6, 12, 13 et 14 correspondent respectivement à la forêt buissonnante, la forêt, la forêt clairsemée et la surface boisée selon le Catalogue des objets swissTLM3D publié par swisstopo.
 
 
 3. **Délimitation de la zone d'étude et découpage** <br>
-Pour définir la zone d'étude au Valais Central, l'outil "Extraire par expression" a été utilisé sur la couche `source_limite_districts` , avec cette commande: `"NAME" IN ('Hérens', 'Sierre', 'Sion', 'Conthey')`.
+Pour définir la zone d'étude au Valais Central, l'outil "Extraire par expression" a été utilisé sur la couche `Limite des districts` , avec cette commande: `"NAME" IN ('Hérens', 'Sierre', 'Sion', 'Conthey')`.
 Ensuite, les couches des bâtiments, des routes, des surfaces forestières, le MNT et la grille de 250x250 sont découpées à la zone d'étude à l'aide de l'outil "Couper".
 
 4. **Calcul de la pente et statistiques zonales de l'altitude et de la pente**<br>
-L'outil GDAL "Pente" permet de calculer la pente (`temp_raster_pente`) à partir du MNT initial, avec la même résolution (10x10m).<br><br>
+L'outil GDAL "Pente" permet de calculer la pente à partir du MNT initial, avec la même résolution (10x10m).<br><br>
 La grille ET/ETp de 250x250m et les rasters de pente et d'altitude (MNT) n'ont donc pas la même résolution. L'outil "Statistiques de zone" permet d'agréger les informations de ces deux rasters à l'échelle de la grille de 250x250m en calculant leur moyenne pour chacun des pixel de cette grille.
 
 5. **Sélection des pixels avec plus de 25 % de couverture forestière**<br>
