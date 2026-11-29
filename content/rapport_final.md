@@ -101,13 +101,17 @@ La carte permet d'observer la distribution spatiale des valeurs prédites à l'�
 ![Carte des résidus du modèle](carte_residus.webp)
 
 *Figure 3 – Distribution spatiale des résidus du modèle 2, calculés comme la différence entre les valeurs observées et prédites.*
+
 La distribution spatiale des résidus révèle des regroupements locaux, suggérant que le modèle ne capture pas entièrement la variabilité spatiale de l'ET/ETp. D'autres facteurs non intégrés dans l'analyse pourraient donc contribuer à expliquer cette variabilité.
 
 ### 3.3 Incertitudes et limites
 
 L'erreur quadratique moyenne (RMSE) du modèle 2 atteint 15,342 points d'ET/ETp, tandis que l'erreur absolue moyenne (MAE) est de 12,117 points.
 
-Afin d'estimer l'incertitude associée aux prédictions individuelles, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, ce qui correspond à une largeur totale d'intervalle d'environ 54,77 points. Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle.
+Afin d'estimer l'incertitude associée aux prédictions individuelles par le modèle 2, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, ce qui correspond à une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle.Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, correspondant aux situations de stress hydrique les plus marquées. Le modèle semble donc moins précis dans les zones où la limitation hydrique est la plus importante.
+![graphe_intervalles](graphe_intervalles.png)
+
+*Figure 4 – Valeurs d'ET/ETp observées en fonction des valeurs prédites par le modèle 2, avec intervalles de prédiction.*
 
 
 ### 3.4 Discussion
