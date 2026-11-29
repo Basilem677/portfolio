@@ -35,7 +35,7 @@ Les données vectorielles swissTLM3D de 2021 présentent des précisions géomé
 |Couverture du sol 2021| swissTLM3D_2021 (TLM_BODENBEDECKUNG)|swisstopo|vecteur (polygones)|[swisstopo](https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlm3d)| 27.10.2026| LV95 LN02| 1-3m|variable d’entrée et délimitation des surfaces forestières|
 |Limites des districts |swissBOUNDARIES3D (TLM_BEZIRKSGEBIET)|swisstopo| vecteur (polygones)|[swisstopo]( https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissboundaries3d)| 27.10.2026|LV95 LN02| ± 0,5 m|Délimitation de la zone d’étude|
 
-### 2.1 Chaîne de pré-traitement
+### 2.2 Chaîne de pré-traitement
 
 De nombreuses opérations sont nécessaires pour dériver le tableau d'analyse depuis les données sources. Celles-ci sont résumées ci-dessous avec la convention suivante: ovales bleus pour les données sources, rectangles jaunes pour les opérations de géotraitement, ovales verts pour les données transformées. Cette chaîne de géotraitements a entièrement été réalisée dans QGIS à l'aide du modeleur graphique. Le fichier correspondant `Stress_hydrique.model3` est fourni dans l'archive.
 
@@ -72,17 +72,72 @@ La distance aux zones urbanisées est calculée à l'aide de l'outil "Joindre le
 
 Les buffers permettent de prendre en compte l'espace autour des routes et des bâtiments. Ils peuvent donc inclure des surfaces forestières ou naturelles dans la zone urbaine. La densité calculée représente ainsi la proportion du pixel incluse dans cette zone, et pas uniquement la surface réellement construite. Cela explique pourquoi certains pixels peuvent présenter à la fois une couverture forestière importante et une densité urbaine élevée.
 
+## 3 Résultats
 
-## Cartes des résultats
+### 3.1 Séparation spatiale et comparaison des modèles
 
-### Carte des prédictions
+L’analyse porte sur 6 425 pixels forestiers, répartis en blocs spatiaux de 2 km de côté. Afin d'évaluer la capacité des modèles à prédire l'ET/ETp dans des zones non utilisées lors de leur entraînement, les blocs ont été répartis aléatoirement en deux ensembles : 80 % pour l'entraînement et 20 % pour le test. Cette séparation garantit qu'un même bloc spatial n'est pas présent dans les deux ensembles.
 
-Cette carte présente les valeurs du rapport ET/ETp prédites par le modèle de régression linéaire.
+Les performances de deux modèles de régression linéaire ont été comparées à celles d'un modèle de référence (benchmark) prédisant systématiquement la moyenne de l'ET/ETp du jeu d'entraînement. Le premier modèle utilise l'altitude et la pente comme variables explicatives. Le second intègre également la densité urbaine et la distance aux zones urbanisées.
+
+| Modèle | R² | RMSE | MAE |
+|---|---:|---:|---:|
+| Référence (moyenne) | -0,015 | 26,375 | 22,139 |
+| Modèle 1 (relief) | 0,655 | 15,370 | 12,123 |
+| Modèle 2 (relief et urbanisation) | 0,656 | 15,342 | 12,117 |
+
+Les résultats montrent que les deux modèles obtiennent des performances nettement supérieures au modèle de référence. Le modèle 1 explique environ 65,5 % de la variance de l'ET/ETp dans le jeu de test. L'ajout des variables liées à l'urbanisation améliore très légèrement les performances, avec un R² passant de 0,655 à 0,656 et une faible diminution des erreurs. Cette amélioration reste toutefois marginale et ne permet pas de conclure que les variables urbaines apportent une contribution prédictive importante.
+
+### 3.2 Cartographie des prédictions et analyse des résidus
+
+Le modèle 2 a été retenu pour cartographier les valeurs d'ET/ETp prédites sur l'ensemble de la zone d'étude, puisqu'il intègre toutes les variables explicatives considérées dans cette étude.
 
 ![Carte des prédictions du rapport ET/ETp](carte_predictions.webp)
 
-### Carte des résidus
+*Figure 2 – Distribution spatiale des valeurs d'ET/ETp prédites par le modèle 2.*
 
-Cette carte représente les différences entre les valeurs observées et les valeurs prédites sur le jeu de test.
+La carte permet d'observer la distribution spatiale des valeurs prédites à l'échelle du Valais central. 
 
 ![Carte des résidus du modèle](carte_residus.webp)
+
+*Figure 3 – Distribution spatiale des résidus du modèle 2, calculés comme la différence entre les valeurs observées et prédites.*
+La distribution spatiale des résidus révèle des regroupements locaux, suggérant que le modèle ne capture pas entièrement la variabilité spatiale de l'ET/ETp. D'autres facteurs non intégrés dans l'analyse pourraient donc contribuer à expliquer cette variabilité.
+
+### 3.3 Incertitudes et limites
+
+L'erreur quadratique moyenne (RMSE) du modèle 2 atteint 15,342 points d'ET/ETp, tandis que l'erreur absolue moyenne (MAE) est de 12,117 points.
+
+Afin d'estimer l'incertitude associée aux prédictions individuelles, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, ce qui correspond à une largeur totale d'intervalle d'environ 54,77 points. Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle.
+
+
+### 3.4 Discussion
+Le relief permet de prédire en grande partie le stress hydrique des forêts du Valais central en 2018, sans recourir à des variables climatiques directes. Le modèle de régression linéaire atteint un R² de 0.66 sur des blocs spatiaux qu'il n'a jamais vus, contre −0.02 pour le benchmark. L'altitude est la variable qui pèse le plus : plus les pixels forestiers sont élevés, plus leur rapport ET/ETp est grand, donc moins le stress est marqué. Ceci pourrait s'expliquer par le fait que l'altitude reflète en partie le gradient climatique (température, précipitations), ce qui permet au modèle de capter indirectement une part du signal climatique. En revanche, la pente présente une contribution prédictive très faible dans le modèle.
+L'hypothèse 1 est donc partiellement confirmée, seule l'altitude étant réellement importante.
+
+L'hypothèse 2 n'est pas clairement confirmée:
+L'urbanisation n'apporte presque rien, le R² passant de 0.655 à 0.656 lorsqu'on l'ajoute.
+Il serait toutefois excessif d'en conclure que l'urbanisation n'a aucun effet, car les zones bâties se trouvent surtout en fond de vallée, à basse altitude, et leur influence est difficile à distinguer de celle de l'altitude.
+
+Les résultats sont cohérents avec l'hypothèse 3 : environ un tiers de la variance reste inexpliqué (R²=0.66) et les résidus sont regroupés dans l'espace, ce qui indique que des facteurs locaux, comme le climat ou le type de sol, ne sont pas pris en compte par le modèle.
+
+Plusieurs limites concernant les données et la méthode doivent être prises en compte dans l'interprétation des résultats.
+
+Premièrement, l'indice ET/ETp fournit une estimation de la limitation hydrique, et non une mesure directe. Sa résolution de 250m est trop grossière pour saisir les variations locales au sein de chaque pixel. De plus, l'indice ET/ETp date de 2018, alors que la couche forestière date de 2021, ce décalage temporel pouvant introduire des incohérences.
+L'analyse ne porte que sur une année et une région, et les variables d'urbanisation sont des approximations fondées sur des zones tampons autour des routes et des bâtiments.
+
+Du côté de la méthode, le recours à une régression linéaire ne permet pas de représenter d'éventuelles relations non linéaires entre les variables explicatives et le rapport ET/ETp, et ne contraint pas les prédictions à rester entre 0 et 100.
+Ces prédictions restent par ailleurs incertaines à l'échelle du pixel. La largeur des intervalles de prédiction à 90 % est de 54 points d'ET/ETp, soit plus de la moitié de l'étendue théorique du rapport. Le modèle tend en outre à surestimer l'ET/ETp des pixels les plus stressés, donc à sous-estimer leur stress, ce qui limite son intérêt pour repérer les secteurs les plus vulnérables.
+
+Quelques pistes d'amélioration seraient d'ajouter des variables absentes (exposition, type de sol,..) et d'explorer des modèles capables de représenter des relations non-linéaires comme la forêt aléatoire.
+
+Pour conclure, le relief, et particulièrement l'altitude, permet de prédire une partie importante de la variabilité spatiale du rapport ET/ETp des surfaces forestières du Valais central. Toutefois, les caractéristiques de l'urbanisation apportent peu d'information prédictive supplémentaire dans le modèle étudié. Cette approche constitue donc une première estimation des conditions de limitation hydrique, mais ne permet pas de remplacer une analyse intégrant directement les facteurs climatiques.
+
+## 4. Archive du projet
+
+L'ensemble du projet, comprenant le projet QGIS et les données nécessaires à sa reproduction, est disponible dans une archive ZIP accessible via le lien suivant :
+
+[OneDrive](https://unils-my.sharepoint.com/:u:/g/personal/basile_meichtry_unil_ch/IQBM9SxPKvvLT5dtvHXUfZVRAY_IBEHTt0bLdTatDgMi8co?e=wbMHaf)
+
+
+
+
