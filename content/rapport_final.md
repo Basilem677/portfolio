@@ -2,9 +2,9 @@
 
 Lien vers l'archive zip du projet: [OneDrive](https://unils-my.sharepoint.com/:u:/g/personal/basile_meichtry_unil_ch/IQBM9SxPKvvLT5dtvHXUfZVRAY_IBEHTt0bLdTatDgMi8co?e=wbMHaf)
 
-##Peut-on prédire le stress hydrique des surfaces forestières du Valais central en 2018 à partir du relief et des caractéristiques de l’urbanisation environnante, sans utiliser de données climatiques ?
+## Peut-on prédire le stress hydrique des surfaces forestières du Valais central en 2018 à partir du relief et des caractéristiques de l’urbanisation environnante, sans utiliser de données climatiques ?
 
-##1. Contexte et objectifs
+## 1. Contexte et objectifs
 
 Le stress hydrique des forêts est un enjeu croissant en Valais central, une région intra-alpine parmi les plus sèches de Suisse, où les étés chauds comme celui de 2018 mettent la végétation sous contrainte. L'indice ET/ETp, rapport entre l'évapotranspiration réelle et l'évapotranspiration potentielle, fournit une estimation de cette contrainte : plus il est faible, plus la disponibilité en eau limite la forêt. 
 
