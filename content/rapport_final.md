@@ -27,7 +27,7 @@ Le rapport ET/ETp de 2018, fourni par le FOEN sous forme de raster de résolutio
 Les données vectorielles swissTLM3D de 2021 présentent des précisions géométriques dépendant du type d'objet. Elles comprennent le réseau routier, les empreintes des bâtiments et la couverture du sol. Les routes et les bâtiments sont utilisés pour construire les variables décrivant l'urbanisation, tandis que la couverture du sol permet d'identifier les surfaces forestières. Enfin, les limites administratives issues de swissBOUNDARIES3D servent à délimiter la zone d'étude.
 
 | Données utilisées | Nom de la couche originale | Fournisseur | Type | Lien de téléchargement | Date de téléchargement | Système de coordonnées | Résolution / échelle | Rôle dans l'analyse |
-|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 |Indice ET/ETp 2018|wald-wasserverfuegbarkeit_pflanzen_2018|Federal Office for the Environment FOEN|Raster|[data.geo.admin](https://data.geo.admin.ch/ch.bafu.wald-wasserverfuegbarkeit_pflanzen/wald-wasserverfuegbarkeit_pflanzen_2018/wald-wasserverfuegbarkeit_pflanzen_2018_2056.tif)|27.10.2026|EPSG:2056 - CH1903+ / LV95|250x250| variable à expliquer
 |Modèle Numérique de Terrain| swissALTIRegio| swisstopo| Raster|[swisstopo]( https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissaltiregio) |01.11.2026|EPSG:2056 - CH1903+ / LV95| 10x10m| variable d’entrée pour le calcul de l’altitude et de la pente
 |Routes 2021| swissTLM3D_2021 (TLM_STRASSE)|swisstopo| vecteur (lignes)| [swisstopo](https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlm3d)| 27.10.2026|LV95 LN02| 0.2-1.5m| variable d’entrée pour calcul de distance et de densité|
