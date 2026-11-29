@@ -63,7 +63,7 @@ Les buffers permettent de prendre en compte l'espace autour des routes et des b�
 
 ### 3.1 Séparation spatiale et comparaison des modèles
 
-L'analyse porte sur 6 425 pixels répartis en 207 blocs de 2 km. Ceux-ci sont répartis entre entraînement (80 %) et test (20 %), sans qu'un même bloc soit présent dans les deux ensembles. Les deux modèles surpassent le benchmark. Le modèle basé sur le relief atteint un R² de 0,655. L'ajout des variables urbaines améliore très peu les performances (R² = 0,656), ce qui ne confirme pas clairement leur intérêt prédictif supplémentaire.
+L'analyse porte sur 6 425 pixels répartis en blocs de 2 km. Ceux-ci sont répartis entre entraînement (80 %) et test (20 %), sans qu'un même bloc soit présent dans les deux ensembles. Les deux modèles surpassent le benchmark. Le modèle basé sur le relief atteint un R² de 0,655. L'ajout des variables urbaines améliore très peu les performances (R² = 0,656), ce qui ne confirme pas clairement leur intérêt prédictif supplémentaire.
 
 | Modèle | R² | RMSE | MAE |
 |---|---:|---:|---:|
