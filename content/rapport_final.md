@@ -85,13 +85,13 @@ Le modèle 2 a été retenu pour cartographier les valeurs d'ET/ETp prédites su
 
 *Figure 3 – Distribution spatiale des résidus du modèle 2, calculés comme la différence entre les valeurs observées et prédites.*
 
-La distribution spatiale des résidus révèle des regroupements locaux, suggérant que le modèle ne capture pas entièrement la variabilité spatiale de l'ET/ETp. D'autres facteurs non intégrés dans l'analyse pourraient donc contribuer à expliquer cette variabilité.
+La distribution spatiale des résidus révèle des regroupements locaux, suggérant que le modèle ne capture pas entièrement la variabilité spatiale de l'ET/ETp.
 
 ### 3.3 Incertitudes et limites
 
 Le modèle 2 présente un RMSE de 15,342 et un MAE de 12,117 points d'ET/ETp. 
 
-Afin d'estimer l'incertitude associée aux prédictions individuelles par le modèle 2, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, ce qui correspond à une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle. Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, correspondant aux situations de stress hydrique les plus marquées. Le modèle semble donc moins précis dans les zones où la limitation hydrique est la plus importante.
+Afin d'estimer l'incertitude associée aux prédictions individuelles par le modèle 2, des intervalles de prédiction ont également été calculés à partir du quantile à 90 % des erreurs absolues. La marge obtenue est d'environ 27,39 points d'ET/ETp, soit une largeur totale d'intervalle d'environ 54,77 points (Figure 4). Ces intervalles indiquent une incertitude prédictive importante à l'échelle individuelle. Les pixels hors intervalle se concentrent dans les valeurs basses d'ET/ETp réel : le modèle a tendance à surestimer les pixels aux valeurs les plus faibles, conduisant à sous-estimer les situations de limitation hydrique les plus marquées.
 
 ![graphe_intervalles](graphe_intervalles.png)
 
@@ -99,8 +99,7 @@ Afin d'estimer l'incertitude associée aux prédictions individuelles par le mod
 
 
 ### 3.4 Discussion
-Le relief permet de prédire en grande partie le stress hydrique des forêts du Valais central en 2018, sans recourir à des variables climatiques directes. Le modèle de régression linéaire atteint un R² de 0.66 sur des blocs spatiaux qu'il n'a jamais vus, contre −0.02 pour le benchmark. L'altitude est la variable qui pèse le plus : plus les pixels forestiers sont élevés, plus leur rapport ET/ETp est grand, donc moins le stress est marqué. Ceci pourrait s'expliquer par le fait que l'altitude reflète en partie le gradient climatique (température, précipitations), ce qui permet au modèle de capter indirectement une part du signal climatique. En revanche, la pente présente une contribution prédictive très faible dans le modèle.
-L'hypothèse 1 est donc partiellement confirmée, seule l'altitude étant réellement importante.
+L'hypothèse 1 est partiellement confirmée : le relief permet de prédire une part importante de la variabilité de l'ET/ETp, principalement grâce à l'altitude. Celle-ci pourrait refléter indirectement des gradients climatiques liés à la température et aux précipitations, tandis que la pente apporte peu d'information supplémentaire.
 
 L'hypothèse 2 n'est pas clairement confirmée : les variables urbaines apportent une amélioration négligeable des performances. Leur influence reste toutefois difficile à isoler de celle de l'altitude, les zones urbanisées étant principalement situées dans les fonds de vallée.
 
